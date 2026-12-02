@@ -1,6 +1,7 @@
-import { askAI } from './ai.js';
-import { recall, remember, throttled, underHourlyCap } from './store.js';
+import { streamAnswer, askAI } from './ai.js';
+import { recall, remember, throttled, hourlyCount, bumpHourly } from './store.js';
 import { siteSystemPrompt, siteHelpText } from './prompts.js';
+import { handleImages } from './images.js';
 
 // ---------- helpers ----------
 
@@ -21,7 +22,7 @@ function cors(env, request) {
   if (!origin) return { vary: 'Origin' };
   return {
     'access-control-allow-origin': origin,
-    'access-control-allow-methods': 'POST, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, OPTIONS',
     'access-control-allow-headers': 'content-type',
     'access-control-max-age': '86400',
     vary: 'Origin',
@@ -45,7 +46,7 @@ function buildMessages(env, history, text) {
 
 // ---------- chat ----------
 
-async function handleChat(request, env) {
+async function handleChat(request, env, ctx) {
   const headers = cors(env, request);
 
   let body;
@@ -62,17 +63,55 @@ async function handleChat(request, env) {
   const session = String(body.session || body.id || 'anon').slice(0, 64);
   const key = `site:${session}`;
 
-  if (await throttled(env, key, Number(env.THROTTLE_SECONDS || 0))) {
+  if (throttled(env, key)) {
     return json({ error: 'استنى ثانية وجرب تاني' }, 429, headers);
   }
-  if (!(await underHourlyCap(env, Number(env.HOURLY_AI_CAP || 0)))) {
+
+  const cap = Number(env.HOURLY_AI_CAP || 0);
+  // History and the hourly counter are independent: fetch them together.
+  const [history, used] = await Promise.all([recall(env, key), hourlyCount(env, cap)]);
+  if (cap && used >= cap) {
     return json({ error: 'المساعد مشغول دلوقتي، جرب بعد شوية أو كلمنا على واتساب' }, 429, headers);
   }
 
-  const history = await recall(env, key);
-  const answer = await askAI(env, buildMessages(env, history, text));
-  await remember(env, key, [...history, { role: 'user', content: text }, { role: 'assistant', content: answer }]);
+  const messages = buildMessages(env, history, text);
 
+  const finish = (answer) => {
+    const stored = [...history, { role: 'user', content: text }, { role: 'assistant', content: answer }];
+    if (ctx && ctx.waitUntil) ctx.waitUntil(remember(env, key, stored));
+    else remember(env, key, stored);
+    bumpHourly(env);
+  };
+
+  if (body.stream) {
+    const upstream = streamAnswer(env, messages);
+    let answer = '';
+    const decoder = new TextDecoder();
+    const stream = new ReadableStream({
+      async start(controller) {
+        const reader = upstream.getReader();
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          answer += decoder.decode(value, { stream: true });
+          controller.enqueue(value);
+        }
+        controller.close();
+        finish(answer);
+      },
+    });
+    return new Response(stream, {
+      headers: {
+        ...headers,
+        'content-type': 'text/plain; charset=utf-8',
+        'cache-control': 'no-store',
+        'x-accel-buffering': 'no',
+      },
+    });
+  }
+
+  const answer = await askAI(env, messages);
+  finish(answer);
   return json({ answer, reply: answer }, 200, headers);
 }
 
@@ -91,6 +130,8 @@ export default {
       return json({
         ok: true,
         service: 'zazo-chat',
+        model: env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+        streaming: true,
         ai: { groq: Boolean(env.GROQ_API_KEY), gemini: Boolean(env.GEMINI_API_KEY) },
         memory: Boolean(env.CHAT_KV),
       });
@@ -105,8 +146,16 @@ export default {
       );
     }
 
+    if (path === '/images' && request.method === 'GET') {
+      const ip = request.headers.get('cf-connecting-ip') || 'anon';
+      if (throttled(env, `img:${ip}`)) {
+        return json({ error: 'استنى ثانية وجرب تاني' }, 429, cors(env, request));
+      }
+      return handleImages(request, env, ctx, cors(env, request));
+    }
+
     if ((path === '/api/chat' || path === '/chat') && request.method === 'POST') {
-      return handleChat(request, env);
+      return handleChat(request, env, ctx);
     }
 
     if (path === '/api/help' && request.method === 'GET') {
