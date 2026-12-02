@@ -11,7 +11,7 @@ id = "0c3c6f497eed48489521b0c912fe3c17"
 [vars]
 GROQ_MODEL = "openai/gpt-oss-120b"
 GEMINI_MODEL = "gemini-2.5-flash"
-THROTTLE_SECONDS = "2"
+MAX_TOKENS = "400"
 HOURLY_AI_CAP = "300"
 BOT_NAME = "عقل زازو"
 ALLOWED_ORIGINS = "https://zazobrain.pages.dev,http://localhost:5173,http://localhost:4173"
