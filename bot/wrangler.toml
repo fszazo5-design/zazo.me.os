@@ -1,0 +1,17 @@
+name = "zazo-chat"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Shared conversation memory namespace (same account as the site's backend).
+[[kv_namespaces]]
+binding = "CHAT_KV"
+id = "0c3c6f497eed48489521b0c912fe3c17"
+
+[vars]
+GROQ_MODEL = "openai/gpt-oss-120b"
+GEMINI_MODEL = "gemini-2.5-flash"
+THROTTLE_SECONDS = "2"
+HOURLY_AI_CAP = "300"
+BOT_NAME = "عقل زازو"
+ALLOWED_ORIGINS = "https://zazobrain.pages.dev,http://localhost:5173,http://localhost:4173"
