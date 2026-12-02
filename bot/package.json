@@ -1,0 +1,12 @@
+{
+  "name": "zazo-chat-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site assistant Worker for zazobrain.pages.dev: Groq (Gemini fallback) + KV memory, CORS for the site.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/worker.test.mjs"
+  }
+}
