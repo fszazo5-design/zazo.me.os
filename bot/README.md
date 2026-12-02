@@ -11,7 +11,9 @@ Cloudflare Worker behind the chat widget on zazobrain.pages.dev.
   Arabic titles, batched translation, KV cache per Openverse id.
   **Blocked in production:** api.openverse.org answers every request from Workers with
   Cloudflare error 1015, so the route currently returns 502 and the page falls back to
-  its saved images.
+  its saved images. `IMAGE_FALLBACK=commons` switches the source to Wikimedia Commons;
+  it is off because Commons matches text, not photos, and returned museum scans for
+  fashion queries.
 - `GET /health` — which providers and bindings are live.
 
 ## Model
