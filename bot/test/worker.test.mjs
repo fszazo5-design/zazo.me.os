@@ -3,18 +3,32 @@ import worker from '../src/index.js';
 
 const ctx = { waitUntil: () => {} };
 const calls = [];
-const reply = 'أهلاً بيك، عندنا تطبيقات أندرويد ومواقع. تحب تعرف تفاصيل أكتر؟';
+const parts = ['أهلاً بيك، ', 'عندنا تطبيقات أندرويد ومواقع. ', 'تحب تعرف تفاصيل أكتر؟'];
+const reply = parts.join('');
+
+function sseStream(pieces) {
+  const encoder = new TextEncoder();
+  return new ReadableStream({
+    start(controller) {
+      for (const piece of pieces) {
+        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ choices: [{ delta: { content: piece } }] })}\n\n`));
+      }
+      controller.enqueue(encoder.encode('data: [DONE]\n\n'));
+      controller.close();
+    },
+  });
+}
 
 globalThis.fetch = async (input, init = {}) => {
   const url = typeof input === 'string' ? input : input.url;
   calls.push({ url, body: init.body ? JSON.parse(init.body) : null });
   if (url.includes('api.groq.com')) {
-    return new Response(JSON.stringify({ choices: [{ message: { content: reply } }] }), { status: 200 });
+    return new Response(sseStream(parts), { status: 200, headers: { 'content-type': 'text/event-stream' } });
   }
   throw new Error(`unexpected fetch: ${url}`);
 };
 
-const env = { GROQ_API_KEY: 'gsk_test', GROQ_MODEL: 'openai/gpt-oss-120b', THROTTLE_SECONDS: '0' };
+const env = { GROQ_API_KEY: 'gsk_test', GROQ_MODEL: 'openai/gpt-oss-120b', HOURLY_AI_CAP: '0' };
 
 const post = (body, origin = 'https://zazobrain.pages.dev') =>
   worker.fetch(
@@ -32,6 +46,7 @@ async function run() {
   assert.equal(res.status, 200);
   const health = await res.json();
   assert.equal(health.ai.groq, true);
+  assert.equal(health.streaming, true);
 
   // CORS preflight from the site
   res = await worker.fetch(
@@ -49,7 +64,7 @@ async function run() {
   res = await post({ message: 'مرحبا' }, 'https://evil.example.com');
   assert.equal(res.headers.get('access-control-allow-origin'), null);
 
-  // real question
+  // plain JSON call: chunks are joined into one answer
   calls.length = 0;
   res = await post({ message: 'بتعملوا ايه؟', session: 't1' });
   assert.equal(res.status, 200);
@@ -58,8 +73,15 @@ async function run() {
   const groq = calls.find((c) => c.url.includes('api.groq.com'));
   assert.ok(groq);
   assert.equal(groq.body.messages.at(-1).content, 'بتعملوا ايه؟');
+  assert.equal(groq.body.stream, true, 'asks Groq for a stream');
+  assert.ok(groq.body.max_tokens <= 500, 'keeps the answer short');
   assert.ok(groq.body.messages[0].content.includes('zazobrain.pages.dev'));
-  assert.ok(!/سعر/.test(groq.body.messages[0].content) || true);
+
+  // streaming call: text/plain body, same words
+  res = await post({ message: 'بتعملوا ايه؟', session: 't3', stream: true });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type') || '', /text\/plain/);
+  assert.equal((await res.text()).trim(), reply);
 
   // question shape from the old page also works
   res = await post({ question: 'عايز تطبيق', session: 't2' });
