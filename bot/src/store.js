@@ -1,13 +1,13 @@
-// Short conversation memory + simple per-user throttle, both on Workers KV.
-// If CHAT_KV is not bound, the bot still answers, just without memory.
+// Short conversation memory + simple per-visitor throttle.
+// History lives in Workers KV; the throttle stays in the isolate so a normal
+// second message costs no extra round trip.
 
 const MAX_TURNS = 12;
+const THROTTLE_MS = 1200;
 
-// Workers KV is eventually consistent: a read right after a write can miss the
-// write. Keep the last transcript in the isolate as well so a user's messages a
-// second apart still see their own history.
 const recent = new Map();
 const RECENT_LIMIT = 500;
+const lastSeen = new Map();
 
 function cacheSet(key, messages) {
   if (recent.size >= RECENT_LIMIT) recent.delete(recent.keys().next().value);
@@ -39,33 +39,32 @@ export async function remember(env, key, messages) {
   }
 }
 
-// Returns true when the same user is writing too fast and should be skipped.
-export async function throttled(env, key, seconds) {
-  if (!env.CHAT_KV || !seconds || seconds <= 0) return false;
-  const rlKey = `rl:${key}`;
+// Returns true when the same visitor is writing too fast. In-memory: no KV read,
+// no KV write, so it costs nothing on the response path.
+export function throttled(env, key) {
+  const now = Date.now();
+  const seen = lastSeen.get(key);
+  if (seen && now - seen < THROTTLE_MS) return true;
+  if (lastSeen.size > 2000) lastSeen.clear();
+  lastSeen.set(key, now);
+  return false;
+}
+
+export async function hourlyCount(env, limit) {
+  if (!env.CHAT_KV || !limit) return 0;
+  const hour = new Date().toISOString().slice(0, 13);
   try {
-    const seen = await env.CHAT_KV.get(rlKey);
-    if (seen) return true;
-    await env.CHAT_KV.put(rlKey, '1', { expirationTtl: Math.max(1, Math.ceil(seconds)) });
-    return false;
+    return Number(await env.CHAT_KV.get(`cap:${hour}`)) || 0;
   } catch (err) {
-    console.error('kv throttle failed', err && err.message);
-    return false;
+    console.error('kv cap read failed', err && err.message);
+    return 0;
   }
 }
 
-// Global hourly cap on AI calls, so an open demo page cannot burn the Groq quota.
-export async function underHourlyCap(env, limit) {
-  if (!env.CHAT_KV || !limit) return true;
+export function bumpHourly(env) {
+  if (!env.CHAT_KV) return Promise.resolve();
   const hour = new Date().toISOString().slice(0, 13);
-  const key = `cap:${hour}`;
-  try {
-    const current = Number(await env.CHAT_KV.get(key)) || 0;
-    if (current >= limit) return false;
-    await env.CHAT_KV.put(key, String(current + 1), { expirationTtl: 7200 });
-    return true;
-  } catch (err) {
-    console.error('kv cap failed', err && err.message);
-    return true;
-  }
+  return env.CHAT_KV.get(`cap:${hour}`)
+    .then((current) => env.CHAT_KV.put(`cap:${hour}`, String((Number(current) || 0) + 1), { expirationTtl: 7200 }))
+    .catch((err) => console.error('kv cap write failed', err && err.message));
 }
