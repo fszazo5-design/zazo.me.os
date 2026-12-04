@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>سورس كود تطبيق أندرويد جاهز للبيع | ZazoBrain</title>
+<meta name="description" content="ثلاثة سورسات أندرويد جاهزة: إدارة صيدلية، إدارة محلات ومخازن، وتطبيق قرآن وأذكار أوفلاين. كود مشروع كامل، والتسليم والتفاصيل على واتساب." />
+<link rel="canonical" href="https://zazobrain.pages.dev/source-code/" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="سورس كود تطبيق أندرويد جاهز للبيع | ZazoBrain" />
+<meta property="og:description" content="ثلاثة سورسات أندرويد جاهزة: إدارة صيدلية، إدارة محلات ومخازن، وتطبيق قرآن وأذكار أوفلاين." />
+<meta property="og:url" content="https://zazobrain.pages.dev/source-code/" />
+<meta property="og:image" content="https://zazobrain.pages.dev/zazo.jpg?v=2" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --primary-50:#eef6ff;--primary-100:#d9eaff;--primary-200:#bcdaff;--primary-500:#3380ff;--primary-600:#1a61f5;--primary-700:#154ce1;--primary-900:#193a8f;
+  --secondary-500:#14b8a6;--accent-500:#f97316;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-900:#111827;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--gray-900);font-family:Inter,'Segoe UI',Tahoma,system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.9}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-200)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--primary-500),var(--primary-700));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px;box-shadow:0 6px 16px rgba(26,97,245,.3)}
+.brand em{font-style:normal;color:var(--primary-500)}
+.wordmark{white-space:nowrap}
+.links{display:flex;gap:6px;font-size:14px;font-weight:500;color:var(--gray-600)}
+.links a{padding:8px 12px;border-radius:10px}
+.links a:hover{background:var(--gray-100);color:var(--gray-900)}
+.links a[aria-current]{background:var(--primary-50);color:var(--primary-700);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 22px;font-size:14px;font-weight:700;background:var(--primary-600);color:#fff;box-shadow:0 10px 22px rgba(26,97,245,.25);transition:.2s}
+.btn:hover{background:var(--primary-700);transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--gray-700);border:1px solid var(--gray-200);box-shadow:none}
+.btn-ghost:hover{background:var(--primary-50);border-color:var(--primary-200);color:var(--primary-700)}
+.hero{padding-block:56px 8px}
+.kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--primary-700);background:var(--primary-50);border-radius:999px;padding:6px 14px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.35;font-weight:900;margin:18px 0 14px;letter-spacing:-.5px}
+.lede{font-size:18px;color:var(--gray-600);max-width:62ch;margin:0 0 26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin:26px 0 0;padding:18px 0;border-top:1px solid var(--gray-200);font-size:14px;color:var(--gray-600)}
+.trust b{color:var(--gray-900)}
+section{padding:44px 0}
+h2{font-size:clamp(22px,3vw,32px);font-weight:900;margin:0 0 8px;letter-spacing:-.3px}
+.sub{color:var(--gray-600);margin:0 0 26px;max-width:70ch}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{border:1px solid var(--gray-200);border-radius:22px;background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.card img{width:100%;height:190px;object-fit:cover;background:var(--gray-100);display:block}
+.card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--primary-700);background:var(--primary-50);padding:5px 10px;border-radius:999px;width:fit-content}
+.card h3{font-size:19px;font-weight:900;margin:0;line-height:1.5}
+.card p{font-size:14.5px;color:var(--gray-600);margin:0;flex:1}
+.tags{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--gray-500)}
+.tags span{border:1px solid var(--gray-200);border-radius:999px;padding:3px 10px}
+.card .btn{margin-top:6px;align-self:flex-start}
+.split{display:grid;gap:30px;grid-template-columns:1.15fr .85fr;align-items:start}
+.box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:22px;padding:26px}
+.box h3{margin:0 0 12px;font-size:17px;font-weight:900}
+.box ul{margin:0;padding-inline-start:20px;color:var(--gray-700);font-size:15px}
+.box li{margin-bottom:9px}
+.rows{display:grid;gap:14px;margin-top:8px}
+.row{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--gray-200);border-radius:18px;padding:18px 20px}
+.num{flex:0 0 34px;height:34px;border-radius:11px;background:var(--primary-50);color:var(--primary-700);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+.row h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.row p{margin:0;font-size:14.5px;color:var(--gray-600)}
+.cta{background:linear-gradient(135deg,#142457,#193a8f 55%,#154ce1);border-radius:26px;color:#fff;padding:40px 32px;text-align:center}
+.cta h2{color:#fff;margin-bottom:10px}
+.cta p{color:rgba(255,255,255,.82);margin:0 auto 22px;max-width:56ch}
+.cta .btn{background:#fff;color:var(--primary-700);box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.cta .btn:hover{background:#eef6ff}
+.faq{display:grid;gap:12px}
+details{border:1px solid var(--gray-200);border-radius:16px;padding:16px 20px;background:#fff}
+summary{cursor:pointer;font-weight:800;font-size:15.5px}
+details p{margin:10px 0 0;color:var(--gray-600);font-size:14.5px}
+.related{display:flex;gap:14px;flex-wrap:wrap}
+.related a{border:1px solid var(--gray-200);border-radius:14px;padding:14px 18px;font-size:14.5px;font-weight:700;color:var(--primary-700);background:#fff}
+.related a:hover{background:var(--primary-50);border-color:var(--primary-200)}
+footer{border-top:1px solid var(--gray-200);padding-block:34px;color:var(--gray-500);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.foot a{color:var(--gray-700);font-weight:600}
+@media (max-width:860px){.split{grid-template-columns:1fr}.links{display:none}.hero{padding-block:34px 0}}
+
+.cta-short{display:none}
+body{overflow-x:hidden}
+@media (max-width:520px){
+  .nav{padding:0 14px;gap:8px;height:60px}
+  .nav .btn{padding:9px 14px;font-size:13px}
+  .cta-full{display:none}
+  .cta-short{display:inline}
+  h1{font-size:26px;letter-spacing:0;line-height:1.45}
+  .brand{font-size:16px}
+  .mark{width:32px;height:32px;border-radius:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="https://zazobrain.pages.dev/"><span class="mark">Z</span><span class="wordmark">Zazo<em>Brand</em></span></a>
+    <nav class="links">
+      <a href="https://zazobrain.pages.dev/">الرئيسية</a>
+      <a href="https://zazobrain.pages.dev/showcase">أعمالي</a>
+      <a href="https://zazobrain.pages.dev/free-sources">مصادر مجانية</a>
+      <a href="https://zazobrain.pages.dev/services">الخدمات</a>
+      <a href="/source-code/" aria-current="page">سورس كود</a>
+      <a href="/app-cost-egypt/">تكلفة التطبيق</a>
+    </nav>
+    <a class="btn" href="https://wa.me/201091288031" target="_blank" rel="noopener"><span class="cta-full">كلّمنا على واتساب</span><span class="cta-short">واتساب</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="kicker">سورس كود جاهز</span>
+    <h1>سورس كود تطبيق أندرويد جاهز: ابدأ من مشروع شغّال، مش من صفحة بيضاء</h1>
+    <p class="lede">ثلاثة مشاريع أندرويد كاملة بنيتها بنفسي: إدارة صيدلية، إدارة محلات ومخازن، وتطبيق قرآن وأذكار أوفلاين. تاخد كود المشروع وتعدّل فيه على مشروعك، بدل ما تصرف شهور في الأساسيات.</p>
+    <div class="hero-actions">
+      <a class="btn" href="https://wa.me/201091288031" target="_blank" rel="noopener">اطلب التفاصيل والسعر على واتساب</a>
+      <a class="btn btn-ghost" href="/app-cost-egypt/">شوف تكلفة عمل تطبيق من الأول</a>
+    </div>
+    <div class="trust">
+      <div><b>3</b> مشاريع أندرويد جاهزة</div>
+      <div><b>كود كامل</b> مش نسخة تجريبية</div>
+      <div><b>Kotlin و Android</b> على أدوات جوجل الرسمية</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>السورسات المتاحة</h2>
+      <p class="sub">كل واحد فيهم مشروع كامل بمشكلة حقيقية بيحلها. اختار اللي قريب من نشاطك، وابعتلي على واتساب أقولك تفاصيله وسعره.</p>
+      <div class="grid">
+
+        <article class="card">
+          <img src="https://res.cloudinary.com/z7xjjgyi/image/upload/f_auto,q_auto,w_900/v1795742070/zazobrain/bab49de4-21e6-42a3-8550-dd1ed200fbc4.webp" alt="سورس كود تطبيق إدارة الصيدلية" loading="lazy" />
+          <div class="card-body">
+            <span class="chip">سورس كود أندرويد</span>
+            <h3>MedaCal | سورس كود تطبيق إدارة الصيدلية</h3>
+            <p>مشروع أندرويد لإدارة الصيدلية وتنظيم المنتجات والمخزون. مناسب لو عايز تبني حل لصيدلية أو تعدّل عليه لمشروعك الخاص.</p>
+            <div class="tags"><span>Android</span><span>إدارة صيدلية</span><span>مخزون</span></div>
+            <!-- FACT NEEDED: سعر سورس MedaCal + هل فيه نسخة تجريبية (APK) أو فيديو -->
+            <a class="btn" href="https://wa.me/201091288031" target="_blank" rel="noopener">السعر والتفاصيل</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://res.cloudinary.com/z7xjjgyi/image/upload/f_auto,q_auto,w_900/v1795667665/zazobrain/8b1860e5-5f4d-4913-becb-9064a75511cc.png" alt="سورس كود تطبيق إدارة المحلات والمخازن" loading="lazy" />
+          <div class="card-body">
+            <span class="chip">سورس كود أندرويد</span>
+            <h3>إدارة المحلات والمخازن | سورس كود أندرويد</h3>
+            <p>مشروع أندرويد لإدارة المحلات والمخازن، لإدارة المنتجات والمخزون في محل أو مستودع صغير. أساس عملي تقدر توسّع عليه.</p>
+            <div class="tags"><span>Android</span><span>مخازن</span><span>متاجر</span></div>
+            <!-- FACT NEEDED: سعر سورس المحلات والمخازن + هل فيه نسخة تجريبية -->
+            <a class="btn" href="https://wa.me/201091288031" target="_blank" rel="noopener">السعر والتفاصيل</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://res.cloudinary.com/z7xjjgyi/image/upload/f_auto,q_auto,w_900/v1795665833/zazobrain/7eb839af-7fa2-4d09-9aee-d3398651565c.png" alt="سورس كود تطبيق نور أذكار وقرآن أوفلاين" loading="lazy" />
+          <div class="card-body">
+            <span class="chip">تطبيق أندرويد</span>
+            <h3>نور أذكار وقرآن أوفلاين</h3>
+            <p>تطبيق خفيف لقراءة القرآن والاستفادة من الأذكار من غير إنترنت. مكتوب بـ Kotlin، ومناسب كبداية لمشروع محتوى ديني أو للتعلم.</p>
+            <div class="tags"><span>Kotlin</span><span>أوفلاين</span><span>قرآن وأذكار</span></div>
+            <!-- FACT NEEDED: سعر سورس نور أذكار -->
+            <a class="btn" href="https://wa.me/201091288031" target="_blank" rel="noopener">السعر والتفاصيل</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--gray-50);border-block:1px solid var(--gray-200)">
+    <div class="wrap split">
+      <div>
+        <h2>إيه اللي بتاخده مع السورس</h2>
+        <p class="sub">الفكرة إنك تستلم مشروع تفتحه وتشتغل عليه، مش ملفات مبعثرة.</p>
+        <div class="rows">
+          <div class="row"><div class="num">1</div><div><h3>كود المشروع كامل</h3><p>ملفات المشروع اللي تفتحها على Android Studio وتعمل build وتشغّل.</p></div></div>
+          <!-- FACT NEEDED: هل التسليم بيشمل ملف APK جاهز، ولا الكود بس؟ -->
+          <div class="row"><div class="num">2</div><div><h3>شرح تشغيل المشروع</h3><p>خطوات فتح المشروع وبنائه، وإيه اللي محتاج تعدّله قبل أول نشر.</p></div></div>
+          <!-- FACT NEEDED: هل بتشرح إعداد المتجر/التوقيع، ولا ده مدفوع لوحده؟ -->
+          <div class="row"><div class="num">3</div><div><h3>تعديل عليه لمشروعك</h3><p>لو محتاج تغيير الاسم أو الألوان أو إضافة شاشة، ده بيتم الاتفاق عليه قبل التسليم.</p></div></div>
+          <!-- FACT NEEDED: مدى الدعم بعد التسليم (مدة/عدد أسئلة) -->
+        </div>
+      </div>
+      <div class="box">
+        <h3>لمين السورس ده مناسب؟</h3>
+        <ul>
+          <li><b>مطوّر بيبدأ:</b> عايز مشروع حقيقي يقرأ فيه بدل ما يبني من الصفر.</li>
+          <li><b>صاحب نشاط:</b> عايز تطبيق لمحله أو صيدليته بأقل تكلفة من بناء واحد جديد.</li>
+          <li><b>شركة صغيرة:</b> عايزة أساس سريع وتضيف عليه هويتها.</li>
+        </ul>
+        <p style="font-size:14px;color:var(--gray-500);margin:16px 0 0">الملفات بتتسلّم بعد الاتفاق على التفاصيل والسعر على واتساب.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>أسئلة بتتكرر</h2>
+      <div class="faq">
+        <details open>
+          <summary>السورس ده كود كامل ولا نسخة ناقصة؟</summary>
+          <p>اللي بتاخده هو كود المشروع اللي شغّلته بنفسي، وبيتسلّم كملفات مشروع تفتحها وتشتغل عليها.</p>
+          <!-- FACT NEEDED: تأكيد إن التسليم بيشمل كل الملفات، وأن مفيش جزء محتفظ بيه -->
+        </details>
+        <details>
+          <summary>أقدر أعدّل على السورس وأطلّع تطبيق باسمي؟</summary>
+          <p>التعديل على المشروع لمشروعك ممكن. شروط الاستخدام وإعادة البيع بتتحدد وقت الاتفاق وقبل التسليم.</p>
+          <!-- FACT NEEDED: الترخيص: بيع لعميل واحد؟ مسموح إعادة البيع؟ -->
+        </details>
+        <details>
+          <summary>إزاي أستلم السورس وأدفع إزاي؟</summary>
+          <p>كل التفاصيل والاتفاق على واتساب، وبعدها الملفات بتتبعتلك. ابعت رسالة على الرقم اللي تحت وأنا هوضّح لك كل حاجة قبل أي دفع.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>محتاج تعرف السعر والتفاصيل؟</h2>
+        <p>ابعتلي اسم السورس اللي عاجبك على واتساب، وأنا أرد عليك بالتفاصيل والسعر وإيه اللي داخل في التسليم.</p>
+        <a class="btn" href="https://wa.me/201091288031" target="_blank" rel="noopener">واتساب: <span dir="ltr">+20 109 128 8031</span></a>
+      </div>
+      <div class="related" style="margin-top:26px">
+        <a href="/app-cost-egypt/">تكلفة عمل تطبيق في مصر من الصفر</a>
+        <a href="https://zazobrain.pages.dev/services">خدمات التطوير والتصميم</a>
+        <a href="https://zazobrain.pages.dev/showcase">مشاريع جاهزة للتجربة</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 ZazoBrand. جميع الحقوق محفوظة.</div>
+    <div><a href="https://zazobrain.pages.dev/">الرئيسية</a> · <a href="https://zazobrain.pages.dev/showcase">أعمالي</a> · <a href="https://zazobrain.pages.dev/free-sources">مصادر مجانية</a> · <a href="https://zazobrain.pages.dev/services">الخدمات</a> · <a href="https://m.me/ahmd.alrwby.117154" target="_blank" rel="noopener">مراسلة عبر ماسنجر</a> · <a href="https://wa.me/201091288031" target="_blank" rel="noopener">واتساب</a></div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ItemList",
+      "name": "سورس كود تطبيقات أندرويد",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"item":{"@type":"Product","name":"MedaCal | سورس كود تطبيق إدارة الصيدلية","description":"مشروع أندرويد لإدارة الصيدلية وتنظيم المنتجات والمخزون.","category":"سورس كود أندرويد","image":"https://res.cloudinary.com/z7xjjgyi/image/upload/v1795742070/zazobrain/bab49de4-21e6-42a3-8550-dd1ed200fbc4.webp"}},
+        {"@type":"ListItem","position":2,"item":{"@type":"Product","name":"إدارة المحلات والمخازن | سورس كود أندرويد","description":"مشروع أندرويد لإدارة المحلات والمخازن والمنتجات.","category":"سورس كود أندرويد","image":"https://res.cloudinary.com/z7xjjgyi/image/upload/v1795667665/zazobrain/8b1860e5-5f4d-4913-becb-9064a75511cc.png"}},
+        {"@type":"ListItem","position":3,"item":{"@type":"Product","name":"نور أذكار وقرآن أوفلاين","description":"تطبيق أندرويد لقراءة القرآن والأذكار بدون إنترنت، مكتوب بـ Kotlin.","category":"تطبيق أندرويد","image":"https://res.cloudinary.com/z7xjjgyi/image/upload/v1795665833/zazobrain/7eb839af-7fa2-4d09-9aee-d3398651565c.png"}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://zazobrain.pages.dev/"},
+        {"@type":"ListItem","position":2,"name":"سورس كود تطبيق أندرويد","item":"https://zazobrain.pages.dev/source-code/"}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

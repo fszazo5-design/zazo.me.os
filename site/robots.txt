@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /control-panel
+
+Sitemap: https://zazobrain.pages.dev/sitemap.xml
